@@ -1222,4 +1222,9 @@ export const consumed: ConsumedEntry[] = [
     author: "Epictetus (Sharon Lebell translation)",
     category: "Books",
   },
+  {
+    title: "An honest conversation about what's happening in AI",
+    url: "https://www.youtube.com/watch?v=TbKkN1cesTo",
+    author: "Dwarkesh Patel",
+  },
 ];
