@@ -1227,4 +1227,9 @@ export const consumed: ConsumedEntry[] = [
     url: "https://www.youtube.com/watch?v=TbKkN1cesTo",
     author: "Dwarkesh Patel",
   },
+  {
+    title: "The strongest objections to RSI",
+    url: "https://www.youtube.com/watch?v=Em6tbhj9o6A",
+    author: "Dwarkesh Patel",
+  },
 ];
