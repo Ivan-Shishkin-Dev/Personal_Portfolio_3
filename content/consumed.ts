@@ -1232,4 +1232,9 @@ export const consumed: ConsumedEntry[] = [
     url: "https://www.youtube.com/watch?v=Em6tbhj9o6A",
     author: "Dwarkesh Patel",
   },
+  {
+    title: "Meditations On Moloch",
+    url: "https://slatestarcodex.com/2014/07/30/meditations-on-moloch/",
+    author: "Scott Alexander",
+  },
 ];
