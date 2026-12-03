@@ -1237,4 +1237,9 @@ export const consumed: ConsumedEntry[] = [
     url: "https://slatestarcodex.com/2014/07/30/meditations-on-moloch/",
     author: "Scott Alexander",
   },
+  {
+    title: "I Can Tolerate Anything Except The Outgroup",
+    url: "https://slatestarcodex.com/2014/09/30/i-can-tolerate-anything-except-the-outgroup/",
+    author: "Scott Alexander",
+  },
 ];
