@@ -1247,4 +1247,9 @@ export const consumed: ConsumedEntry[] = [
     url: "https://www.astralcodexten.com/p/paradoxes-of-prescriptivism",
     author: "Scott Alexander",
   },
+  {
+    title: "How Could AI Kill All Humans?",
+    url: "https://www.astralcodexten.com/p/how-could-ai-kill-all-humans",
+    author: "Scott Alexander",
+  },
 ];
