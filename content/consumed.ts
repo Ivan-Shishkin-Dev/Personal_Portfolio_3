@@ -1262,4 +1262,9 @@ export const consumed: ConsumedEntry[] = [
     url: "https://sashachapin.substack.com/p/excellence-culture-vs-togetherness",
     author: "Sasha Chapin",
   },
+  {
+    title: "Quality is rare",
+    url: "https://sashachapin.substack.com/p/quality-is-rare",
+    author: "Sasha Chapin",
+  },
 ];
