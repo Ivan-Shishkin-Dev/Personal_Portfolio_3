@@ -1252,4 +1252,9 @@ export const consumed: ConsumedEntry[] = [
     url: "https://www.astralcodexten.com/p/how-could-ai-kill-all-humans",
     author: "Scott Alexander",
   },
+  {
+    title: "The “Project Of Software” Has Always Been Complete",
+    url: "https://www.astralcodexten.com/p/the-project-of-software-has-always",
+    author: "Scott Alexander",
+  },
 ];
