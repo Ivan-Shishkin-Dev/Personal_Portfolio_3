@@ -1257,4 +1257,9 @@ export const consumed: ConsumedEntry[] = [
     url: "https://www.astralcodexten.com/p/the-project-of-software-has-always",
     author: "Scott Alexander",
   },
+  {
+    title: "Excellence culture vs. togetherness culture",
+    url: "https://sashachapin.substack.com/p/excellence-culture-vs-togetherness",
+    author: "Sasha Chapin",
+  },
 ];
