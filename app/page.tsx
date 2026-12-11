@@ -52,14 +52,17 @@ export default function Home() {
             <ul>
               <li>I&rsquo;m an honors computer science student at UC Irvine.</li>
               <li>
-                I help direct the{" "}
+                I am the president of the{" "}
                 <Ext href="https://aisafetyuci.org/team">AI Safety Collective at UC Irvine</Ext>{" "}
                 and think it&rsquo;s the most important thing I could be working on.
+                I also serve as president of UCI&rsquo;s{" "}
+                <Link href="/experience#kairos-action-chapter">Kairos AI Safety Action Chapter</Link>.
               </li>
               <li>
-                I&rsquo;ve done software engineering and research with the{" "}
-                <Link href="/experience#digital-learning-lab">Digital Learning Lab</Link>{" "}
-                here on campus.
+                I&rsquo;ve worked as an IT manager and software engineer at{" "}
+                <Link href="/experience#pacific-coast-installers">Pacific Coast Industrial Installers (PCII)</Link>{" "}
+                and as a researcher at UC Irvine&rsquo;s{" "}
+                <Link href="/experience#digital-learning-lab">Digital Learning Lab</Link>.
               </li>
               <li>
                 Outside of work and school, I lift religiously, just got into
@@ -81,7 +84,7 @@ export default function Home() {
               <Ext href="https://80000hours.org/problem-profiles/artificial-intelligence/">
                 AI goes well for humanity
               </Ext>
-              . The way I&rsquo;m currently doing that is by helping direct the{" "}
+              . The way I&rsquo;m currently doing that is by serving as president of the{" "}
               <Ext href="https://aisafetyuci.org/team">AI Safety Collective</Ext>,
               although I&rsquo;ve had previous stints doing other work in the AI
               safety space and am always looking for more opportunities.

@@ -1,17 +1,15 @@
 import { projects, projectId } from "./projects";
 
-// Toggle ids per section, in page order. The terminal lists them as files under each
-// section, so the ids passed to <Toggle> on /experience and /education have to match.
+// Keep the terminal's files in the same order as the entry IDs on each page.
 export const entries: Record<string, string[]> = {
   experience: [
-    "digital-learning-lab",
-    "pacific-coast-installers",
-    "arroyo-vista",
     "ai-safety-collective",
+    "kairos-action-chapter",
+    "ai-safety-organizing",
+    "pacific-coast-installers",
+    "digital-learning-lab",
     "notion",
-    "director-of-housing",
-    "project-art-start",
   ],
   projects: projects.map(projectId),
-  education: ["uc-irvine", "sigma-pi", "mentorship", "bluedot"],
+  education: ["uc-irvine", "bluedot", "ai-safety-conferences", "sigma-pi", "mentorship"],
 };

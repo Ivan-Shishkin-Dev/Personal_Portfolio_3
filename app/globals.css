@@ -25,9 +25,6 @@
   --cat-papers: #0b6e99;
   --cat-essays: #6940a5;
   --cat-books: #d9730d;
-  --status-bg: #d3e5ef;
-  --status-ink: #183347;
-  --status-dot: #5b97bd;
   --maxw: 760px;
   --gap: 60px;
 }
@@ -504,31 +501,70 @@ article h2,
   margin: 6px 0 0;
 }
 
-/* ── Entry body text (inside toggles) ────────── */
-.body {
-  font-size: 0.9688rem;
-  line-height: 1.6;
-  color: var(--muted);
-  margin-top: 6px;
-}
-.body ul {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-}
-.body li {
-  position: relative;
-  padding-left: 18px;
-  margin: 0 0 6px;
-}
-.body li:last-child { margin-bottom: 0; }
-.body li::before {
-  content: "–";
-  position: absolute;
-  left: 0;
-  color: var(--subtle);
-}
 .group-label:first-child { margin-top: 0; }
+
+/* Section entries */
+.section-entry + .group-label {
+  margin-top: clamp(48px, 6vw, 64px);
+}
+.section-entry {
+  padding-top: 14px;
+  scroll-margin-top: 60px;
+}
+.section-entry + .section-entry {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.section-entry:target { animation: entry-flash 3s ease-out forwards; }
+@keyframes entry-flash {
+  0%, 20% { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  100% { background: transparent; }
+}
+.section-entry header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+.section-entry h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.section-entry header span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+@media (max-width: 1023px) {
+  .section-entry header span { flex-basis: 100%; }
+}
+.section-entry ul,
+.learning-links {
+  margin: 12px 0 0;
+  padding-left: 1.4em;
+  list-style: disc;
+}
+:is(.section-entry, .learning-links) li {
+  padding-left: 4px;
+  text-wrap: pretty;
+}
+:is(.section-entry, .learning-links) li + li { margin-top: 8px; }
+:is(.section-entry, .learning-links) li::marker { color: var(--muted); }
+.section-entry summary {
+  width: fit-content;
+  margin-top: 12px;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.section-entry summary::marker { color: var(--muted); }
+.section-entry summary:hover { color: var(--accent); }
 
 .dll-gallery { margin-top: 24px; }
 .dll-gallery-strip {
@@ -595,122 +631,6 @@ article h2,
   .dll-gallery-thumb { height: 180px; }
 }
 
-/* ── Notion toggles (Experience, Projects) ───── */
-.toggles { margin-top: 0; }
-.expand-all {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin: -12px 0 20px;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.expand-all button {
-  flex: none;
-  padding: 3px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-  transition: background .12s ease;
-}
-.expand-all button:hover { background: var(--hover); }
-.toggle {
-  margin-bottom: 8px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 8px;
-  background: var(--bg);
-  scroll-margin-top: 64px;
-  transition: border-color .12s ease, box-shadow .12s ease;
-}
-.toggle:hover { box-shadow: 0 2px 8px rgba(15, 15, 15, 0.08); }
-.toggle[open] { border-color: var(--ink); }
-.toggle-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  list-style: none;
-  cursor: pointer;
-  transition: background .12s ease;
-}
-.toggle-head::-webkit-details-marker { display: none; }
-.toggle-head:hover { background: var(--paper); }
-.toggle-head::after {
-  content: "Expand";
-  flex: none;
-  padding: 1px 8px;
-  border-radius: 4px;
-  background: var(--code-bg);
-  color: var(--ink);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-.toggle[open] > .toggle-head::after { content: "Collapse"; }
-.toggle[open] > .toggle-head { border-bottom: 1px solid var(--rule); border-radius: 8px 8px 0 0; }
-.toggle-mark {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--ink);
-  transition: transform .15s ease;
-}
-.toggle-mark::before {
-  content: "";
-  margin-left: 2px;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 7px solid var(--bg);
-}
-.toggle[open] > .toggle-head .toggle-mark { transform: rotate(90deg); }
-.toggle-title { flex: 1; min-width: 0; font-weight: 500; line-height: 1.45; }
-.toggle-title em { font-style: normal; }
-.toggle-sub { margin-left: 6px; font-weight: 400; color: var(--muted); }
-.toggle-meta {
-  flex: none;
-  font-size: 0.875rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-right: 8px;
-  padding: 0 8px 0 7px;
-  border-radius: 10px;
-  background: var(--status-bg);
-  color: var(--status-ink);
-  line-height: 20px;
-}
-.status-pill::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--status-dot);
-}
-.toggle-body { padding: 12px 14px 16px 46px; }
-.toggle-body .body { margin-top: 0; }
-.toggle:target { animation: entry-flash 3s ease-out forwards; }
-@keyframes entry-flash {
-  0%, 20% { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-  100% { background: transparent; }
-}
-@media (max-width: 560px) {
-  .toggle-head { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; row-gap: 2px; }
-  .toggle-meta { grid-column: 2; grid-row: 2; }
-  .toggle-head::after { grid-column: 3; grid-row: 1; }
-  .toggle-body { padding-left: 14px; }
-}
 .project-video {
   display: block;
   width: 100%;
@@ -739,12 +659,6 @@ article h2,
 .project-title-link::after {
   content: " ↗";
   font-size: 0.8em;
-}
-.toggle-body .blurb {
-  font-size: 0.9688rem;
-  line-height: 1.6;
-  color: var(--muted);
-  margin: 0;
 }
 /* ── Consumed content link ──────────────────────── */
 .media-name::after {

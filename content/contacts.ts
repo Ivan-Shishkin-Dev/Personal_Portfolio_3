@@ -29,8 +29,8 @@ export const contacts: Contact[] = [
   {
     intent: "Work history",
     label: "LinkedIn",
-    handle: "/in/ivan-shishkin-dev",
-    href: "https://www.linkedin.com/in/ivan-shishkin-dev/",
+    handle: "/in/ivanshishkin",
+    href: "https://www.linkedin.com/in/ivanshishkin/",
   },
   {
     intent: "Live takes",

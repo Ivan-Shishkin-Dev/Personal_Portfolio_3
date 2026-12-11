@@ -2,7 +2,6 @@ import PageHead from "./PageHead";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
 import Topbar from "./Topbar";
-import OpenHashTarget from "./OpenHashTarget";
 import { getSection } from "@/content/sections";
 
 export default function SectionLayout({
@@ -22,7 +21,6 @@ export default function SectionLayout({
         <SiteNav currentSlug={slug} />
         <SiteFooter />
       </main>
-      <OpenHashTarget />
     </>
   );
 }

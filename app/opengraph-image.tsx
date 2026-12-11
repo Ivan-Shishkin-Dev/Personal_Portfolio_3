@@ -37,7 +37,7 @@ export default async function OpengraphImage() {
           <div style={{ marginTop: 12, fontSize: 36, color: "#787774" }}>
             Computer Science at UC Irvine
           </div>
-          <div style={{ fontSize: 36, color: "#787774" }}>AI and safe systems</div>
+          <div style={{ fontSize: 36, color: "#787774" }}>President, AI Safety Collective</div>
           <div
             style={{
               display: "flex",

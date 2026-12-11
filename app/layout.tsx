@@ -16,13 +16,16 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const description =
+  "Ivan Shishkin studies computer science at UC Irvine, where he serves as president of the AI Safety Collective and the Kairos AI Safety Action Chapter.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://ivanshishkin.com"),
   title: { default: "Ivan Shishkin", template: "%s — Ivan Shishkin" },
-  description: "Computer Science student at UC Irvine. AI and safe systems.",
+  description,
   openGraph: {
     title: "Ivan Shishkin",
-    description: "Computer Science student at UC Irvine. AI and safe systems.",
+    description,
     url: "/",
     siteName: "Ivan Shishkin",
     type: "website",

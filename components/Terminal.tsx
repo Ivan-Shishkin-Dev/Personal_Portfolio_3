@@ -12,7 +12,7 @@ export const OPEN_TERMINAL = "terminal:open";
 
 const HOME = "~";
 
-// Each toggle on a section page is a file in that section's directory.
+// Each section entry is a file in that section's directory.
 const FILES: Record<string, string> = Object.fromEntries(
   Object.entries(entries).flatMap(([slug, ids]) =>
     ids.map((id) => [`${HOME}/${slug}/${id}`, `/${slug}#${id}`]),
@@ -196,7 +196,6 @@ export default function Terminal() {
   const go = (path: string) => {
     const route = ROUTES[path];
     const [page, id] = route.split("#");
-    // On the same page a plain hash change is enough: OpenHashTarget hears it and opens the toggle.
     if (id && page === pathname) window.location.hash = id;
     else router.push(route);
     close();

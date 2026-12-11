@@ -1,82 +1,85 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import SectionEntry from "@/components/SectionEntry";
 import SectionLayout from "@/components/SectionLayout";
 import { sectionIcon } from "@/content/sections";
-import Toggle from "@/components/Toggle";
-import ExpandAll from "@/components/ExpandAll";
-import { projects, projectId } from "@/content/projects";
+import { projects, projectId, type Project } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Things I've built.",
+  description: "AI Safety resources, research, software tools, and personal projects by Ivan Shishkin.",
   icons: sectionIcon("projects"),
 };
 
-const isExternalHref = (href: string) => /^(https?:|mailto:)/.test(href);
-
-function ProjectTitle({ title, href }: { title: string; href?: string }) {
-  if (!href) return <>{title}</>;
-  if (isExternalHref(href)) {
+function ProjectMedia({ title, video, shots }: Project) {
+  if (video) {
     return (
-      <a className="project-title-link" href={href} target="_blank" rel="noopener noreferrer">
-        {title}
-      </a>
+      <details>
+        <summary>Watch the {title} demo</summary>
+        <video
+          className="project-video"
+          controls
+          playsInline
+          preload="none"
+          poster={video.poster}
+          aria-label={`${title} demo video`}
+        >
+          <source src={video.src} type="video/mp4" />
+          <a href={video.src}>Download the demo video</a>
+        </video>
+      </details>
     );
   }
+
+  if (!shots?.length) return null;
+  const paired = shots.length > 1;
   return (
-    <Link className="project-title-link" href={href}>
-      {title}
-    </Link>
+    <details>
+      <summary aria-label={`View ${title} ${paired ? "screenshots" : "screenshot"}`}>
+        {paired ? "View screenshots" : "View screenshot"}
+      </summary>
+      <div className={paired ? "project-shots is-pair" : "project-shots"}>
+        {shots.map((shot) => (
+          <Image
+            key={shot.src}
+            className="project-shot"
+            src={shot.src}
+            width={shot.width}
+            height={shot.height}
+            alt={shot.alt}
+            sizes={paired ? "(max-width: 560px) 45vw, 240px" : "(max-width: 1024px) 100vw, 880px"}
+          />
+        ))}
+      </div>
+    </details>
   );
 }
 
 export default function ProjectsPage() {
   return (
     <SectionLayout slug="projects">
-      <ExpandAll />
-      <div className="toggles">
-        {projects.map((p, i) => (
-          <Fragment key={p.title}>
-            {projects[i - 1]?.group !== p.group && (
-              <h2 className="group-label">{p.group}</h2>
-            )}
-            <Toggle id={projectId(p)} title={<ProjectTitle title={p.title} href={p.href} />} meta={p.year}>
-              <p className="blurb">{p.blurb}</p>
-              {p.video && (
-                <video
-                  className="project-video"
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={p.video.poster}
-                  aria-label={`${p.title} demo video`}
-                >
-                  <source src={p.video.src} type="video/mp4" />
-                  Your browser does not support embedded video.{" "}
-                  <a href={p.video.src}>Download the demo video.</a>
-                </video>
-              )}
-              {p.shots && (
-                <div className={p.shots.length > 1 ? "project-shots is-pair" : "project-shots"}>
-                  {p.shots.map((s) => (
-                    <Image
-                      key={s.src}
-                      className="project-shot"
-                      src={s.src}
-                      alt={s.alt}
-                      width={s.width}
-                      height={s.height}
-                      sizes={p.shots!.length > 1 ? "(max-width: 560px) 45vw, 240px" : "(max-width: 1024px) 100vw, 920px"}
-                    />
-                  ))}
-                </div>
-              )}
-            </Toggle>
-          </Fragment>
-        ))}
-      </div>
+      {projects.map((project, i) => (
+        <Fragment key={projectId(project)}>
+          {projects[i - 1]?.group !== project.group && (
+            <h2 className="group-label">{project.group}</h2>
+          )}
+          <SectionEntry
+            id={projectId(project)}
+            dates={project.year}
+            title={project.href ? (
+              <a className="project-title-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                {project.title}
+              </a>
+            ) : project.title}
+          >
+            <ul>
+              {project.bullets.map((bullet, index) => <li key={index}>{bullet}</li>)}
+            </ul>
+            <ProjectMedia {...project} />
+          </SectionEntry>
+        </Fragment>
+      ))}
     </SectionLayout>
   );
 }
