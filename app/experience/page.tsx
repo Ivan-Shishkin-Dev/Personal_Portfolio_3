@@ -88,6 +88,11 @@ export default function ExperiencePage() {
       </SectionEntry>
 
       <h2 className="group-label">Other Experience</h2>
+      <SectionEntry id="bodybuilding-club" title="Executive Board Member, Bodybuilding Club">
+        <ul>
+          <li>I started the club with friends and ran the technical side of it.</li>
+        </ul>
+      </SectionEntry>
       <SectionEntry
         id="notion"
         dates="Aug 2026 – present"

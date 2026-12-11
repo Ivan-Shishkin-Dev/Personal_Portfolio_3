@@ -8,7 +8,7 @@ import { emojiIcon } from "@/content/sections";
 
 export const metadata: Metadata = {
   title: "Consumed Content",
-  description: "Everything I've read worth keeping — searchable, by source.",
+  description: "A searchable list of what I’ve read, watched, and listened to.",
   icons: emojiIcon("📚"),
 };
 
@@ -18,11 +18,11 @@ export default function ConsumedContentPage() {
       <Topbar
         crumbs={[
           { href: "/education", label: "Education", icon: "🎓" },
-          { href: "/consumed-content", label: "Consumed content", icon: "📚" },
+          { href: "/consumed-content", label: "Consumed Content", icon: "📚" },
         ]}
       />
       <main className="page" data-screen-label="Consumed Content">
-        <PageHead icon="📚" title="Consumed content" />
+        <PageHead icon="📚" title="Consumed Content" sub="A running list of what I’ve read, watched, and listened to." />
         <article>
           <ConsumedContent />
         </article>

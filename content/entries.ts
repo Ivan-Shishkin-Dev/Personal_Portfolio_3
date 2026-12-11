@@ -8,6 +8,7 @@ export const entries: Record<string, string[]> = {
     "ai-safety-organizing",
     "pacific-coast-installers",
     "digital-learning-lab",
+    "bodybuilding-club",
     "notion",
   ],
   projects: projects.map(projectId),
